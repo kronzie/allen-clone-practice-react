@@ -1,0 +1,77 @@
+import { useState } from 'react';
+import './App.css'
+import CourseCard from './coursecard';
+import ModalLayout from './ModalLayout';
+
+const CoursesData = [{
+  id: 1,
+  title: "JEE Leader Batch",
+  description: "Targeted Preparation for JEE Mains & Advanced.",
+  price: 150000,
+  startDate:"June 15, 2026",
+  format: "offline",
+  location: "Kota, Rajasthan"
+},
+{
+  id: 2,
+  title: "NEET Achiever Batch",
+  description: "Intensive medical entrance coaching with top faculties.",
+  price: 135000,
+  startDate: "July 01, 2026",
+  format: "offline",
+  location: "Pune, Maharashtra"
+},
+{
+  id: 3,
+  title: "Foundation Class 10",
+  description: "Building strong fundamentals for NTSE, Olympiads, and school exams.",
+  price: 80000,
+  startDate: "May 25, 2026",
+  format: "online",
+  location: null
+}];
+
+function App() {
+  const [filter, setFilter] = useState("All")
+  const shortlist = CoursesData.filter((course) => {
+    if(filter === "All") return true;
+    return course.format === filter;
+  })
+
+  const [selectedCourse, setSelectedCourse] = useState(null);
+  return (
+    <div>
+      <h1>Allen Courses Catalog</h1>
+      <div>
+        <button onClick={() => setFilter("All")}>Show All</button>
+        <button onClick={() => setFilter("online")}>Online only</button>
+        <button onClick={() => setFilter("offline")}>Offline only</button>
+      </div>
+      <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', padding: '20px' }}>
+        {
+          shortlist.map((courseNo) => {
+            return (
+              <CourseCard key = {courseNo.id} course = {courseNo} onSelectedCourse={() => setSelectedCourse(courseNo)}></CourseCard>
+            )
+          })
+        }
+      </div>
+      {/* The security guard now checks: "Is there a selected course object sitting here?" */}
+      {selectedCourse && (
+        <ModalLayout onClose={() => setSelectedCourse(null)}>
+          <h2>Inquiry for {selectedCourse.title}</h2> {/* Dynamic Title! */}
+          <p>Format: {selectedCourse.format.toUpperCase()} Batch</p>
+
+          <form onSubmit={(e) => { e.preventDefault(); alert(`Applied for ${selectedCourse.title}!`); setSelectedCourse(null); }}>
+            <input type="tel" placeholder="Enter 10 digit number" style={{ width: '100%', padding: '8px', marginBottom: '15px' }} />
+            <button type="submit" style={{ width: '100%', padding: '10px', backgroundColor: '#00c853', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
+              Submit Request
+            </button>
+          </form>
+        </ModalLayout>
+      )}
+    </div>
+  );
+}
+
+export default App
