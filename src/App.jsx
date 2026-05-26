@@ -39,6 +39,9 @@ function App() {
   })
 
   const [selectedCourse, setSelectedCourse] = useState(null);
+  const [studentName, setStudentName] = useState("");
+  const [studentPhone, setStudentPhone] = useState("");
+
   return (
     <div>
       <h1>Allen Courses Catalog</h1>
@@ -60,10 +63,24 @@ function App() {
       {selectedCourse && (
         <ModalLayout onClose={() => setSelectedCourse(null)}>
           <h2>Inquiry for {selectedCourse.title}</h2> {/* Dynamic Title! */}
+          {studentName && <p style={{ color: '#003366', fontWeight: 'bold' }}>Welcome to Allen, {studentName}!</p>}
           <p>Format: {selectedCourse.format.toUpperCase()} Batch</p>
 
-          <form onSubmit={(e) => { e.preventDefault(); alert(`Applied for ${selectedCourse.title}!`); setSelectedCourse(null); }}>
-            <input type="tel" placeholder="Enter 10 digit number" style={{ width: '100%', padding: '8px', marginBottom: '15px' }} />
+          <form onSubmit={(e) => {
+            e.preventDefault();
+
+            alert(`Applied for ${selectedCourse.title}, by ${studentName}, and their contact: ${studentPhone}!`);
+
+            setStudentName("");
+            setStudentPhone("");
+
+            setSelectedCourse(null);
+          }}>
+            <input type="text" placeholder="Enter student's Name" value={studentName} onChange={(e) => setStudentName(e.target.value)} style={{ width: '100%', padding: '8px', marginBottom: '15px' }}></input>
+            <input type="tel" placeholder="Enter 10 digit number"
+              value = {studentPhone}
+              onChange = {(e) => setStudentPhone(e.target.value)}
+              style={{ width: '100%', padding: '8px', marginBottom: '15px' }} />
             <button type="submit" style={{ width: '100%', padding: '10px', backgroundColor: '#00c853', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
               Submit Request
             </button>
